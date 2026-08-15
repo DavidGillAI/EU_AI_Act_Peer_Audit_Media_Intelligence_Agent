@@ -2,17 +2,12 @@
 
 **Auditor:** David Gill  
 **Teammate:** Ioanna Renta  
-**Project audited:** Media Intelligence Agent  
-**Audit basis:** Project README supplied by the teammate; self-audit conclusions were not reviewed before the independent audit.
+**Project audited:** Media Intelligence Agent
 
-## File map
+This repository contains David Gill’s independent EU AI Act peer audit of Ioanna Renta’s Media Intelligence Agent, including the first-pass classification, audit findings, written clarification log, debrief comparison and joint closing note.
 
-| File | Purpose |
-|---|---|
-| `01_Independent_Classification_and_Clarifying_Log.md` | Evidence annotations, first-pass classification and questions for the builder |
-| `02_EU_AI_Act_Audit_Media_Intelligence_Agent.md` | Two-page maximum peer audit report |
-| `03_Debrief_Record_Media_Intelligence_Agent.md` | Phase 5 comparison and required joint closing note, to be completed with Ioanna |
+## File
 
-## Scope
+- `EU_AI_Act_Peer_Audit_Media_Intelligence_Agent_David_Gill.md` — Complete peer-audit submission
 
-This repository contains only materials for the peer-audit lab. The review concerns EU AI Act compliance. GDPR, defamation, copyright and related matters are flagged only as parallel issues and are not audited.
+This work was produced for the Ironhack AI Engineering Programme. It is an educational compliance assessment, not a legal opinion, conformity assessment or certification.
