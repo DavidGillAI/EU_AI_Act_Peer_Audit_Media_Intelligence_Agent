@@ -4,7 +4,7 @@
 **System owner / builder:** Ioanna Renta  
 **System:** Media Intelligence Agent  
 **Audit basis:** Project README and written clarifications from the builder. The builder's self-audit findings were excluded until the debrief stage.  
-**Date:** August 2026  
+**Date:** 15 August 2026
 **Status:** Debrief completed — August 2026
 
 ---
@@ -19,7 +19,7 @@ A user enters the name of a media outlet, and the autonomous system identifies t
 
 The system is provisionally classified as **limited risk / transparency** under Article 50 because users interact with an AI-driven interface that generates AI-produced benchmarking reports. Nothing in the available documentation suggests an Article 5 prohibited practice or a use case listed in Annex III.
 
-Written clarification from the builder confirms that the home screen describes the system as an autonomous AI-powered research agent. Reports have also been updated with a prominent AI-generated-content banner, a statement that no human analyst reviewed the report before delivery, an Article 50(4) methodology notice, and guidance on appropriate use. Following the debrief, the builder confirmed that machine-readable marking under Article 50(2) has been implemented: two meta tags (`ai-generated` and `ai-disclosure`) were added to the `<head>` of the HTML report viewer (`src/web/index.html`). Finding 1 is therefore fully remediated.
+Written clarification from the builder confirms that the home screen describes the system as an autonomous AI-powered research agent. Reports have also been updated with a prominent AI-generated-content banner, a statement that no human analyst reviewed the report before delivery, an Article 50(4) methodology notice, and guidance on appropriate use. Following the debrief, the builder stated that machine-readable marking under Article 50(2) has been implemented through two meta tags (`ai-generated` and `ai-disclosure`) added to the `<head>` of the HTML report viewer (`src/web/index.html`). This remediation was not independently tested and remains subject to verification.
 
 ## 3. Role map
 
@@ -34,12 +34,12 @@ The builder states that the intended users are media-industry professionals, res
 
 ## 4. Compliance findings
 
-### Finding 1: Article 50 transparency measures only partially evidenced
+### Finding 1: Article 50 transparency remediation requires verification
 
-**Severity:** Minor — **fully remediated after debrief.**
-**Description:** The builder states that the home screen identifies an autonomous AI-powered research agent and that reports now contain prominent visible AI disclosures. Machine-readable marking under Article 50(2) was initially unconfirmed. Following the debrief, the builder confirmed and demonstrated that two machine-readable meta tags (`ai-generated` and `ai-disclosure`) have been added to the HTML report viewer. All Article 50 transparency measures are now in place.
-**Recommended action:** Retain a sample report and the updated `index.html` as evidence of compliance. No further action required.
-**Escalation needed?** No.
+**Severity:** Minor.  
+**Description:** The builder states that the home screen identifies an autonomous AI-powered research agent and that reports now contain prominent visible AI disclosures. The builder also states that two machine-readable meta tags (`ai-generated` and `ai-disclosure`) have been added to the HTML report viewer. The visible disclosures appear to address Article 50(1), but the effectiveness and interoperability of the Article 50(2) marking were not independently verified.  
+**Recommended action:** Retain a sample report and the updated `index.html` as evidence. Verify that the machine-readable marking is detectable, interoperable and preserved across Notion, email and exported reports.  
+**Escalation needed?** No, unless the appropriate technical marking standard remains legally uncertain.
 
 ### Finding 2: Public distribution and editorial responsibility require a documented boundary
 
@@ -109,7 +109,7 @@ Questions were submitted to Ioanna Renta in writing on 15 August 2026. Written r
 **Question:** Does the live interface inform users at first interaction that they are interacting with AI, and do reports identify their autonomous AI origin?
 **Why it mattered:** It affected the Article 50(1) and output-transparency findings.
 **Builder's written response (15 August 2026):** The home screen describes an autonomous AI-powered research agent, although it has no standalone disclosure banner. Reports originally lacked an explicit label. The builder has since added: a prominent AI-generated-content banner to every report immediately after the title (`src/report/generator.py`); a no-human-review statement; an Article 50(4) methodology notice (`src/report/template.py`); and a "How to Use This Report" section covering confidence flags, data currency, verification guidance, and the instruction not to present reports as human-authored analysis. Following the debrief, the builder additionally confirmed that machine-readable meta tags (`ai-generated` and `ai-disclosure`) have been added to the HTML report viewer head (`src/web/index.html`).
-**Impact on audit:** Finding 1 is fully remediated. All visible and machine-readable transparency measures are now in place.
+**Impact on audit:** The visible-disclosure concern is remediated based on the builder’s response. Article 50(2) is provisionally remediated but remains subject to technical verification.
 
 ### Question 2: Intended users, decisions and distribution
 
@@ -142,7 +142,7 @@ The builder accepted all three findings without challenge. The table below recor
 
 | Finding | Accepted? | Corrected? | Extent of correction |
 |---|---|---|---|
-| Finding 1 — Article 50(2) machine-readable marking | Yes | Yes — fully resolved | Two machine-readable meta tags (`ai-generated` and `ai-disclosure`) added to `src/web/index.html` immediately after the debrief. Combined with the visible banner already in `src/report/generator.py` and the Article 50(4) notice in `src/report/template.py`, all Article 50 transparency measures are now in place. |
+| Finding 1 — Article 50(2) machine-readable marking | Yes | Provisionally resolved — verification pending | Two machine-readable meta tags (`ai-generated` and `ai-disclosure`) were added to `src/web/index.html` after the debrief. The visible disclosures are in place, but the effectiveness and interoperability of the machine-readable marking have not been independently tested. |
 | Finding 2 — Public distribution and editorial responsibility boundary | Yes | Partially resolved | The AI-generated content label and "How to Use This Report" section already in place provide the user with clear guidance. A formal written policy documenting the private-use boundary and downstream publication responsibilities has not yet been drafted. This remains an open follow-up action. |
 | Finding 3 — Article 4 AI literacy measures not documented | Yes | Not yet resolved | No operator SOP has been drafted. This is acknowledged as a follow-up action. A short SOP covering intended use, capabilities, limitations, absence of pre-delivery human review, AI disclosure, output verification, and error escalation will be produced before any organisational deployment. |
 
@@ -163,10 +163,8 @@ No corrections were raised to the audit findings or the classification.
 
 **Finding caught by the self-audit but missed externally:** GDPR email collection gap was developed as a full finding in the self-audit (Gap 3) with a specific remediation. David noted it as a parallel legal issue but did not assess it in detail. The self-audit also identified output monitoring (Gap 4) which did not appear in David's audit.
 
-**Finding caught externally but missed by the self-audit:** Two findings. First, Article 50(2) machine-readable marking -- the self-audit remediation added a visible banner but did not implement machine-readable metadata tags. This was caught by David applying the Article 50(2) text literally. Remediated immediately after the debrief. Second, Article 4 AI literacy -- the absence of a documented operator SOP was not identified in the self-audit.
+**Finding caught externally but missed by the self-audit:** Two findings. First, Article 50(2) machine-readable marking -- the self-audit remediation added a visible banner but did not implement machine-readable metadata tags. This was caught by David applying the Article 50(2) text literally. The builder implemented a proposed remediation immediately after the debrief; technical verification remains pending. Second, Article 4 AI literacy -- the absence of a documented operator SOP was not identified in the self-audit.
 
 ## Joint closing note
 
-A self-audit gives the builder command of the technical detail but narrows the field of view -- you see the system as you designed it, not as an external reviewer or regulator would encounter it. The peer audit in this case caught the machine-readable marking gap precisely because the external reviewer applied the Article 50(2) text literally, without assuming that a visible banner was sufficient. The most useful outcome of a paired audit is not confirming what both reviewers already agreed on -- it is the small, specific gap that only fresh eyes catch.
-
-On the Media Intelligence Agent specifically: both audits identified the same compliance issues and reached the same practical conclusions, but framed the classification differently. The self-audit said minimal risk with a light transparency consideration; the peer audit said limited risk / transparency. The debrief revealed that this was not a disagreement about the regulation -- it was a difference in how prominently to weight an obligation that both auditors had found. A system that triggers Article 50 is more precisely described as limited risk / transparency, and the builder accepts that framing. The correction was a label, not a finding -- which is itself a useful signal: when builder and external auditor agree on the gaps but disagree on the tier, the underlying compliance work is sound and the discussion is about precision, not substance.
+A self-audit gives the builder strong technical knowledge but can narrow the field of view, while an external reviewer encounters the system through its documentation, interface and outputs. In this case, the peer audit identified the machine-readable marking gap because it applied Article 50(2) literally, while the debrief also showed that both auditors had reached the same practical conclusions despite initially using different tier labels. The value of the paired audit was therefore not simply confirming existing findings, but improving regulatory precision and identifying a specific gap that fresh eyes could catch.
